@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Shop | Online Shopping</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #5b30c7;
+    color: #333;
+}
+
+header, footer {
+    background: #3fecce;
+    color: hwb(51 34% 7%);
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: hwb(297 81% 2%);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px auto;
+    box-shadow: 0 4px 12px #dcfce0;
+}
+
+.account {
+    max-width: 430px;
+    text-align: center;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #bfcdf9;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #6538d4;
+    color: white;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.primary {
+    width: 100%;
+    font-weight: bold;
+}
+
+.green {
+    background: #16a34a;
+}
+
+.red {
+    background: #dc3545;
+}
+
+.text-btn {
+    background: none;
+    color: #6538d4;
+}
+
+.hero {
+    background: #e8ddff;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+}
+
+.product {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.product .emoji {
+    font-size: 50px;
+}
+
+.product h3 {
+    margin-bottom: 5px;
+}
+
+.price {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-total {
+    text-align: right;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.message {
+    text-align: center;
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.center {
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛍️ Nova Shop</h1>
+    <p>Welcome to My  Nova shop!</p>
+</header>
+
+<main class="container">
+
+<!-- LOGIN -->
+<section id="loginSection" class="card account">
+
+    <h2>👤 Welcome to Nova Shop!</h2>
+    <p>Log in to your account.</p>
+
+    <form id="loginForm">
+        <input id="loginUsername"
+            placeholder="Username" required>
+
+        <input id="loginPassword"
+            type="password"
+            placeholder="Password" required>
+
+        <button class="primary" type="submit">
+            Login
+        </button>
+    </form>
+
+    <p id="loginMessage" class="message"></p>
+
+    <p>Don't have an account?</p>
+
+    <button class="text-btn"
+        onclick="showRegister()">
+        Create Account
+  
+      
+  
+    </button>
+
+</section>
+
+<!-- REGISTER -->
+<section id="registerSection"
+    class="card account" hidden>
+
+    <h2>✨ Create Account</h2>
+
+    <form id="registerForm">
+
+        <input id="newUsername"
+            placeholder="Create Username"
+            minlength="6" required>
+
+        <input id="newPassword"
+            type="password"
+            placeholder="Create Password"
+            minlength="5" required>
+
+        <input id="confirmPassword"
+            type="password"
+            placeholder="Confirm Password"
+            required>
+
+        <button class="primary" type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <p id="registerMessage" class="message"></p>
+
+    <button class="text-btn"
+        onclick="showLogin()">
+        Back to Login
+    </button>
+
+</section>
+
+<!-- SHOP -->
+<section id="shopSection" hidden>
+
+    <div class="card">
+        <h2>🛍️ Nova Shop</h2>
+
+        <span id="welcomeMessage"></span>
+
+        <button class="red"
+            onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+    <div class="hero">
+        <h1>Discover Your Favorites!</h1>
+        <p>Find great products at great prices.</p>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="card">
+
+        <h2>✨ Our Products</h2>
+
+        <div id="productList" class="products"></div>
+
+    </section>
+
+    <!-- CART -->
+    <section class="card">
+
+        <h2>🛒 Your Shopping Cart</h2>
+
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <div class="cart-total">
+            <p id="total">Total: ₱0</p>
+        </div>
+
+        <button class="green"
+            onclick="showCheckout()">
+            Proceed to Checkout
+        </button>
+
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkoutSection"
+        class="card" hidden>
+
+        <h2>📦 Customer Information</h2>
+
+        <form id="orderForm">
+
+            <input id="customerName"
+                placeholder="Full Name"
+                required>
+
+            <input id="customerPhone"
+                type="tel"
+                placeholder="Phone Number"
+                required>
+
+            <textarea id="customerAddress"
+                placeholder="Complete Delivery Address"
+                required></textarea>
+
+            <select id="paymentMethod" required>
+                <option value="Cash on Delivery or gcash
+                  Paymaya
+                  Landbank">
+                    Cash on Delivery
+                  
+                  
+
+                </option>
+            </select>
+
+            <h3 id="checkoutTotal">
+                Total: ₱0
+            </h3>
+
+            <button class="green primary"
+                type="submit">
+                Confirm Order
+            </button>
+
+        </form>
+
+        <p id="orderMessage" class="message"></p>
+
+    </section>
+
+    <!-- ORDER STATUS -->
+    <section id="successSection"
+        class="card center" hidden>
+
+        <h1>🎉 Thank You!</h1>
+
+        <h2>Your order request is ready!</h2>
+
+        <p id="successDetails"></p>
+
+        <p>
+            Please complete sending your order through number
+            The seller must confirm your order.
+        </p>
+
+        <button class="green"
+            onclick="finishOrder()">
+            Done
+        </button>
+
+    </section>
+
+</section>
+
+</main>
+
+<footer>
+    <h2>🛍️ Nova Shop</h2>
+    <p>Your Online Shopping!</p>
+    <p>© 2026 Nova Shop. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// SELLER WHATSAPP NUMBER
+// Replace with your actual seller number.
+const sellerNumber = "639XXXXXXXXX";
+
+// PRODUCTS
+const products = [
+    {id:1, name:"T-Shirt", price:250, emoji:"👕"},
+    {id:2, name:"Shoes", price:120, emoji:"👟"},
+    {id:3, name:"Handbag", price:110, emoji:"👜"},
+    {id:4, name:"Watch", price:450, emoji:"⌚"},
+    {id:5, name:"Headphones", price:350, emoji:"🎧"},
+    {id:6, name:"Sunglasses", price:100, emoji:"🕶️"},
+    {id:7, name:"Perfume", price:350, emoji:"🧴"},
+    {id:8, name:"Cap", price:180, emoji:"🧢"},
+
+    {id:9, name:"Jacket", price:850, emoji:"🧥"},
+    {id:10, name:"Backpack", price:650, emoji:"🎒"},
+    {id:11, name:"Wallet", price:300, emoji:"👛"},
+    {id:12, name:"Dress", price:950, emoji:"👗"},
+    {id:13, name:"Jeans", price:700, emoji:"👖"},
+    {id:14, name:"Slippers", price:200, emoji:"🩴"},
+    {id:15, name:"Ring", price:500, emoji:"💍"},
+    {id:16, name:"Necklace", price:400, emoji:"📿"},
+    {id:17, name:"Laptop", price:16000, emoji:"💻"},
+    {id:18, name:"Smartphone", price:5000, emoji:"📱"},
+    {id:19, name:"Keyboard", price:850, emoji:"⌨️"},
+    {id:20, name:"Speaker", price:170, emoji:"🔊"}
+];  
+let cart = [];
+let registeredUser = null;
+let currentUser = "";
+
+// ACCOUNT NAVIGATION
+function showRegister() {
+    loginSection.hidden = true;
+    registerSection.hidden = false;
+}
+
+function showLogin() {
+    registerSection.hidden = true;
+    loginSection.hidden = false;
+}
+
+// REGISTER ACCOUNT
+registerForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = newUsername.value.trim();
+    const password = newPassword.value;
+    const confirm = confirmPassword.value;
+
+    if (password !== confirm) {
+        registerMessage.textContent =
+            "Passwords do not match!";
+        return;
+    }
+
+    registeredUser = {
+        username: username,
+        password: password
+    };
+
+    registerMessage.textContent =
+        "Account created! Please log in.";
+
+    registerForm.reset();
+
+    setTimeout(showLogin, 1000);
+});
+
+// LOGIN
+loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = loginUsername.value.trim();
+    const password = loginPassword.value;
+
+    if (!registeredUser ||
+        username !== registeredUser.username ||
+        password !== registeredUser.password) {
+
+        loginMessage.textContent =
+            "Account not found. Please register first.";
+        return;
+    }
+
+    currentUser = username;
+
+    loginSection.hidden = true;
+    registerSection.hidden = true;
+    shopSection.hidden = false;
+
+    welcomeMessage.textContent =
+        "Welcome, " + currentUser + "!";
+
+    displayProducts();
+    displayCart();
+});
+
+// LOGOUT
+function logout() {
+    cart = [];
+
+    shopSection.hidden = true;
+    checkoutSection.hidden = true;
+    successSection.hidden = true;
+    loginSection.hidden = false;
+
+    loginForm.reset();
+    displayCart();
+}
+
+// DISPLAY PRODUCTS
+function displayProducts() {
+    productList.innerHTML = products.map(p => `
+        <div class="product">
+            <div class="emoji">${p.emoji}</div>
+
+            <h3>${p.name}</h3>
+
+            <p class="price">
+                ₱${p.price.toLocaleString()}
+            </p>
+
+            <button onclick="addToCart(${p.id})">
+                Add to Cart 🛒
+            </button>
+        </div>
+    `).join("");
+}
+
+// ADD TO CART
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(p => p.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+}
+
+// DISPLAY CART
+function displayCart() {
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+        total.textContent = "Total: ₱0";
+        checkoutTotal.textContent = "Total: ₱0";
+        return;
+    }
+
+    let sum = 0;
+
+    cartItems.innerHTML = cart.map(item => {
+        const subtotal = item.price * item.quantity;
+        sum += subtotal;
+
+        return `
+            <div class="cart-item">
+
+                <span>
+                    ${item.emoji} ${item.name}
+                    <br>
+                    ₱${item.price} × ${item.quantity}
+                </span>
+
+                <div>
+                    <button onclick="changeQuantity(${item.id}, -1)">
+                        −
+                    </button>
+
+                    ${item.quantity}
+
+                    <button onclick="changeQuantity(${item.id}, 1)">
+                        +
+                    </button>
+
+                    <button class="red"
+                        onclick="removeItem(${item.id})">
+                        Remove
+                    </button>
+                </div>
+
+                <strong>
+                    ₱${subtotal.toLocaleString()}
+                </strong>
+
+            </div>
+        `;
+    }).join("");
+
+    total.textContent =
+        "Total: ₱" + sum.toLocaleString();
+
+    checkoutTotal.textContent =
+        "Total: ₱" + sum.toLocaleString();
+}
+
+// CHANGE QUANTITY
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeItem(id);
+    } else {
+        displayCart();
+    }
+}
+
+// REMOVE PRODUCT
+function removeItem(id) {
+    cart = cart.filter(p => p.id !== id);
+    displayCart();
+}
+
+// OPEN CHECKOUT
+function showCheckout() {
+    if (cart.length === 0) {
+        alert("Please add to cart your product!");
+        return;
+    }
+
+    checkoutSection.hidden = false;
+    checkoutSection.scrollIntoView({
+        behavior: "smooth"
+    });
+
+    displayCart();
+}
+
+// CONFIRM ORDER
+orderForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const name = customerName.value.trim();
+    const phone = customerPhone.value.trim();
+    const address = customerAddress.value.trim();
+    const payment = paymentMethod.value;
+
+    if (!name || !phone || !address) {
+        alert("Please complete all information!");
+        return;
+    }
+
+    let sum = 0;
+
+    let message =
+        "🛍️ NOVA SHOP NEW ORDER\n\n";
+
+    message += "Customer: " + name + "\n";
+    message += "Phone: " + phone + "\n";
+    message += "Address: " + address + "\n";
+    message += "Payment: " + payment + "\n\n";
+
+    message += "PRODUCTS:\n";
+
+    cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        sum += subtotal;
+
+        message +=
+            item.name + " x " +
+            item.quantity + " = ₱" +
+            subtotal + "\n";
+    });
+
+    message +=
+        "\nTOTAL: ₱" + sum.toLocaleString();
+
+    if (!/^\d{10,15}$/.test(sellerNumber)) {
+        alert("Please configure the seller WhatsApp number in script.");
+        return;
+    }
+
+    const whatsappURL =
+        "https://wa.me/" + sellerNumber +
+        "?text=" + encodeURIComponent(message);
+
+    // OPEN WHATSAPP
+    window.open(whatsappURL, "_blank");
+
+    checkoutSection.hidden = true;
+    successSection.hidden = false;
+
+    successDetails.textContent =
+        "Customer: " + name +
+        " | Order total: ₱" + sum.toLocaleString() +
+        " | Payment: " + payment;
+});
+
+// FINISH ORDER
+function finishOrder() {
+    alert(
+        "Thank you for shopping at Nova Shop! " +
+        "Please wait for seller confirmation."
+    );
+
+    cart = [];
+
+    orderForm.reset();
+
+    successSection.hidden = true;
+    checkoutSection.hidden = true;
+
+    displayCart();
+
+    document.getElementById("products")
+        .scrollIntoView({behavior: "smooth"});
+}
+
+</script>
+
+</body>
+</html>
